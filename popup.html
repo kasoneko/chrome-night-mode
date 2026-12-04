@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>黑夜模式</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="settings.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="icons/moon-48.png" alt="" width="38" height="38">
+    <h1>黑夜模式</h1>
+  </header>
+
+  <main aria-label="网页夜间模式设置">
+    <label class="setting">
+      <span class="setting-copy"><span id="global-name">所有网站</span></span>
+      <input id="global-toggle" type="checkbox" role="switch" aria-labelledby="global-name" disabled>
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+
+    <label class="setting">
+      <span class="setting-copy">
+        <span id="site-name">当前网站</span>
+        <span id="hostname" class="hostname"></span>
+      </span>
+      <input id="site-toggle" type="checkbox" role="switch" aria-labelledby="site-name" aria-describedby="hostname" disabled>
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+  </main>
+
+  <footer id="status" role="status" data-tone="muted">正在读取设置…</footer>
+</body>
+</html>
