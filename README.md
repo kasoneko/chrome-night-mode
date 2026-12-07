@@ -10,6 +10,8 @@
 
 需要 Chrome 105 或以上版本。也可以参考 [Chrome 官方加载说明](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked)。
 
+更新已加载的扩展时，替换原目录中的文件，在 `chrome://extensions/` 点击扩展卡片上的 **重新加载**，然后刷新网页。
+
 ## 使用
 
 在 Chrome 工具栏的扩展菜单中打开 **黑夜模式**。

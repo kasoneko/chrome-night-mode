@@ -22,6 +22,36 @@
     'bgcolor', 'color', 'fill', 'stroke', 'aria-selected', 'aria-expanded', 'data-state', ...themeAttributes];
   const sides = ['Top', 'Right', 'Bottom', 'Left'];
 
+  function pageStyles() {
+    const base = `:root${specificity} { color-scheme: dark !important; }`;
+    if (host !== 'bilibili.com' && !host.endsWith('.bilibili.com')) return base;
+
+    // The comment components read inherited color tokens inside their shadow roots.
+    return `${base}
+      :is(#commentapp, bili-comments)${specificity} {
+        --text1: #e7e9ee !important;
+        --text2: #c0c5cf !important;
+        --text3: #a3aab7 !important;
+        --text4: #8c95a4 !important;
+        --text_link: #65c6f3 !important;
+        --bg1: ${paint.css(paint.canvasColor)} !important;
+        --bg1_rgb: ${paint.canvasColor.slice(0, 3).join(', ')} !important;
+        --bg1_float: #1b1d23 !important;
+        --bg2: #191b20 !important;
+        --bg2_float: #242730 !important;
+        --bg3: #20232a !important;
+        --graph_bg_thin: #191b20 !important;
+        --graph_bg_regular: #242730 !important;
+        --graph_bg_regular_float: #292c35 !important;
+        --graph_bg_thick: #30343d !important;
+        --graph_weak: #3c424d !important;
+        --line_light: #2a2e36 !important;
+        --line_regular: #393f49 !important;
+        --brand_blue_thin: #153142 !important;
+        --brand_pink_thin: #3a2632 !important;
+      }`;
+  }
+
   function sourceStyle(element, pseudo = null) {
     const style = getComputedStyle(element, pseudo);
     if (style.transitionDuration === '0s') return style;
@@ -178,7 +208,7 @@
     constructor() {
       this.phase = 'pending';
       this.sheet = new CSSStyleSheet();
-      this.sheet.replaceSync(`:root${specificity} { color-scheme: dark !important; }`);
+      this.sheet.replaceSync(pageStyles());
       this.sheet.disabled = true;
       document.adoptedStyleSheets = [...document.adoptedStyleSheets, this.sheet];
       this.rules = new Map();

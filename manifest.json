@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "黑夜模式",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minimum_chrome_version": "105",
   "description": "把亮色网页变成深色底、浅色字，保留图片和视频的颜色。可按网站开关。",
   "permissions": ["storage", "activeTab", "scripting"],
